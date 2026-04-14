@@ -1,0 +1,25 @@
+# IRIS baseline backbone — causal transformer over (obs, action) tokens.
+backbone: models.world_models.iris.WorldModel
+
+config:
+  _target_: models.world_models.iris.TransformerConfig
+  tokens_per_block: 17
+  max_blocks: 20
+  attention: 'causal'
+  num_layers: 10
+  num_heads: 4
+  embed_dim: 256
+  embed_pdrop: 0.1
+  resid_pdrop: 0.1
+  attn_pdrop: 0.1
+
+# Convenience alias so ${world_model.max_blocks} still resolves in trainer.yaml.
+max_blocks: ${world_model.config.max_blocks}
+
+# Optional optimizer/scheduler overrides consumed by Trainer._build_world_model_optimizer.
+# IRIS doesn't need any — empty block.
+optimizer:
+  lr_overrides: {}
+  wd_overrides: {}
+  lr_scheduler:
+    use: false
