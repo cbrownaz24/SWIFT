@@ -1,7 +1,6 @@
-# IRIS — unified, pluggable world-model backbones
+# Pluggable world-model backbone (starting with SWIFT)
 
-This directory merges the baseline IRIS codebase and the "swift" variant
-(mini-encoder + STU temporal backbone) into a single project where the
+This directory merges the baseline IRIS codebase (https://github.com/eloialonso/iris) and the SWIFT variant into a single project where the
 world-model backbone is selected at runtime via a Hydra config flag.
 
 The trainer, tokenizer, actor-critic, dataset, collector, and envs are
